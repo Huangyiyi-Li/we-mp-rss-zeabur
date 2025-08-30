@@ -1,0 +1,15 @@
+__pycache__
+*.xml
+config.yaml
+*.pyc
+dock_build.bat
+./db.db
+.vscode/launch.json
+*.log
+item
+static/cache
+static/wx_qrcode.png
+data
+build
+dist
+data1
