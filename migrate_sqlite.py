@@ -5,16 +5,40 @@ Direct SQLite Database Migration Script
 import sqlite3
 import os
 
+from core.config import cfg
+
 def migrate_sqlite_directly():
     """直接迁移SQLite数据库"""
-    db_path = 'db.db'
+    # 从配置获取数据库路径
+    con_str = cfg.get('db')
+    if not con_str or not con_str.startswith('sqlite:///'):
+        # 如果未设置或者是默认值（为了兼容本地没有设置env的情况），尝试读取 ./db.db
+        if os.path.exists('db.db'):
+            db_path = 'db.db'
+            print(f"⚠️ 未检测到有效 SQLite 配置，尝试使用默认路径: {db_path}")
+        else:
+            print(f"❌ 非 SQLite 数据库配置或未找到数据库: {con_str}")
+            return False
+    else:
+        db_path = con_str[10:]
     
+    # 支持绝对路径（去除可能的 Windows转义问题，虽然 Linux 下通常不需要）
+    if ':/' not in db_path and not db_path.startswith('/'):
+        # 相对路径
+        pass
+        
     if not os.path.exists(db_path):
         print(f"❌ 数据库文件不存在: {db_path}")
+        # 尝试创建空数据库？不，应该让 init_sys 创建。
+        # 但如果是迁移，说明期望已有数据。
         return False
     
     print(f"✓ 找到数据库文件: {db_path}")
-    print(f"  文件大小: {os.path.getsize(db_path) / 1024 / 1024:.2f} MB")
+    print(f"  配置连接串: {con_str}")
+    try:
+        print(f"  文件大小: {os.path.getsize(db_path) / 1024 / 1024:.2f} MB")
+    except:
+        pass
     
     try:
         conn = sqlite3.connect(db_path)
