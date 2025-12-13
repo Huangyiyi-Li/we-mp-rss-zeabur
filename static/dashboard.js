@@ -27,7 +27,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 // Load statistics
 async function loadStats() {
     try {
-        const response = await fetch('/api/analysis/stats');
+        const response = await fetch('/api/analysis/stats', {
+            headers: { 'Accept': 'application/json' }
+        });
         const stats = await response.json();
         state.stats = stats;
 
@@ -60,7 +62,9 @@ async function loadArticles() {
         if (state.filters.school) params.append('school', state.filters.school);
         if (state.filters.minScore !== null) params.append('min_score', state.filters.minScore);
 
-        const response = await fetch(`/api/analysis/articles?${params}`);
+        const response = await fetch(`/api/analysis/articles?${params}`, {
+            headers: { 'Accept': 'application/json' }
+        });
         const data = await response.json();
 
         state.articles = data.items;
@@ -249,7 +253,9 @@ function resetFilters() {
 // Show article detail modal
 async function showArticleDetail(articleId) {
     try {
-        const response = await fetch(`/api/analysis/article/${articleId}`);
+        const response = await fetch(`/api/analysis/article/${articleId}`, {
+            headers: { 'Accept': 'application/json' }
+        });
         const article = await response.json();
 
         const modalContent = document.getElementById('modalContent');
