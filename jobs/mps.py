@@ -82,6 +82,25 @@ def start_job(job_id:str=None):
     from jobs.fetch_no_article import start_sync_content
     start_sync_content()
     
+    # Add article content fetching job (every 15 minutes)
+    from jobs.article_content_job import fetch_article_content_job
+    scheduler.add_cron_job(
+        fetch_article_content_job,
+        cron_expr="*/15 * * * *",  # Every 15 minutes
+        job_id="article_content_fetch"
+    )
+    print_success("已添加文章内容抓取任务")
+    
+    # Add article analysis job (configurable interval, default 30 minutes)
+    from jobs.article_analysis_job import analyze_articles_job
+    analysis_interval = cfg.get("gemini.analysis_interval", 30)
+    scheduler.add_cron_job(
+        analyze_articles_job,
+        cron_expr=f"*/{analysis_interval} * * * *",  # Configurable interval
+        job_id="article_analysis"
+    )
+    print_success(f"已添加文章AI分析任务 (每{analysis_interval}分钟)")
+    
     from .taskmsg import get_message_task
     tasks=get_message_task(job_id)
     if not tasks:

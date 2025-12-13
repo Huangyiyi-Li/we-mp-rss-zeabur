@@ -17,6 +17,7 @@ from apis.message_task import router as task_router
 from apis.sys_info import router as sys_info_router
 from apis.tags import router as tags_router
 from apis.export import router as export_router
+from apis.article_analysis import router as analysis_router
 import apis
 import os
 from core.config import cfg,VERSION,API_BASE
@@ -68,6 +69,7 @@ api_router.include_router(task_router)
 api_router.include_router(sys_info_router)
 api_router.include_router(tags_router)
 api_router.include_router(export_router)
+# api_router.include_router(analysis_router)
 
 resource_router = APIRouter(prefix="/static")
 resource_router.include_router(res_router)
@@ -78,6 +80,7 @@ feeds_router.include_router(feed_router)
 app.include_router(api_router)
 app.include_router(resource_router)
 app.include_router(feeds_router)
+app.include_router(analysis_router)
 
 # 静态文件服务配置
 app.mount("/assets", StaticFiles(directory="static/assets"), name="assets")

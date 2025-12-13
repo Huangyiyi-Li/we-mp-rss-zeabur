@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章分析仪表盘 - WeRSS AI Analysis</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h1>WeRSS AI Analysis</h1>
+                </div>
+                <a href="/" class="back-link">← 返回主页</a>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card" data-stat="total">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalArticles">-</div>
+                        <div class="stat-label">总文章数</div>
+                    </div>
+                </div>
+                <div class="stat-card" data-stat="analyzed">
+                    <div class="stat-icon">🤖</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="analyzedCount">-</div>
+                        <div class="stat-label">已分析</div>
+                    </div>
+                </div>
+                <div class="stat-card" data-stat="score">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="avgScore">-</div>
+                        <div class="stat-label">平均得分</div>
+                    </div>
+                </div>
+                <div class="stat-card" data-stat="pending">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="pendingAnalysis">-</div>
+                        <div class="stat-label">待分析</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>主题分布</h3>
+                    <div id="themeChart" class="chart-container"></div>
+                </div>
+                <div class="chart-card">
+                    <h3>得分分布</h3>
+                    <div id="scoreChart" class="chart-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters & Controls -->
+        <section class="controls-section">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="themeFilter">主题筛选:</label>
+                    <select id="themeFilter">
+                        <option value="">全部主题</option>
+                        <option value="学校品牌宣传">学校品牌宣传</option>
+                        <option value="招生宣传">招生宣传</option>
+                        <option value="升学/竞赛成果">升学/竞赛成果</option>
+                        <option value="学生活动与风采">学生活动与风采</option>
+                        <option value="课程与教学">课程与教学</option>
+                        <option value="家庭教育指导">家庭教育指导</option>
+                        <option value="教师发展与科研">教师发展与科研</option>
+                        <option value="校务通知与公告">校务通知与公告</option>
+                        <option value="知识科普">知识科普</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="schoolFilter">学校:</label>
+                    <input type="text" id="schoolFilter" placeholder="输入学校名称...">
+                </div>
+                <div class="filter-group">
+                    <label for="scoreFilter">最低分数:</label>
+                    <input type="number" id="scoreFilter" min="0" max="100" placeholder="0-100">
+                </div>
+                <div class="filter-group">
+                    <label for="sortBy">排序:</label>
+                    <select id="sortBy">
+                        <option value="final_score">按得分</option>
+                        <option value="analysis_date">按分析时间</option>
+                        <option value="publish_time">按发布时间</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="applyFilters()">应用筛选</button>
+                <button class="btn-secondary" onclick="resetFilters()">重置</button>
+            </div>
+        </section>
+
+        <!-- Articles Grid -->
+        <section class="articles-section">
+            <div class="articles-header">
+                <h2>分析结果</h2>
+                <div class="pagination-info" id="paginationInfo">-</div>
+            </div>
+            <div id="articlesGrid" class="articles-grid">
+                <!-- Articles will be loaded here -->
+            </div>
+            <div class="pagination" id="pagination">
+                <!-- Pagination controls will be loaded here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Article Detail Modal -->
+    <div id="articleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalContent">
+                <!-- Article details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

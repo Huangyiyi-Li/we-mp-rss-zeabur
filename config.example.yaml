@@ -14,7 +14,8 @@ server:
 #数据库连接 例如db:  mysql+pymysql://<username>:<password>@<host>/we-rss?charset=utf8mb4
 #需要注意数据库连接字符串的格式，如果是sqlite数据库，则使用sqlite:///路径的形式，如果是mysql数据库，
 #则使用mysql+pymysql://<username>:<password>@<host>/<database>?charset=<数据库编码>的形式
-db: ${DB:-sqlite:///data/db.db}
+# db: ${DB:-mysql+pymysql://admin:xxt123%40XXT@192.168.3.186:3316/book_reading?charset=utf8mb4}
+db: ${DB:-sqlite:///db.db}
 #通知
 notice:
   #通知方式，可选dingding、wechat、feishu、custom
@@ -83,10 +84,22 @@ gather:
   content_auto_interval: ${GATHER.CONTENT_AUTO_INTERVAL:-59}
   #内容修正模式，默认web 允许值 web、api
   content_mode: ${GATHER.CONTENT_MODE:-web}
+
+#Gemini AI配置
+gemini:
+  #Google Gemini API Key (必填)
+  api_key: ${GEMINI_API_KEY:-}
+  #模型名称，默认 gemini-2.5-flash
+  model: ${GEMINI_MODEL:-gemini-2.5-flash}
+  #是否启用自动分析，默认True
+  enable_analysis: ${GEMINI_ENABLE_ANALYSIS:-True}
+  #分析任务间隔时间（分钟），默认30分钟
+  analysis_interval: ${GEMINI_ANALYSIS_INTERVAL:-30}
+
 #安全配置
 safe:
     # 需要隐藏的配置信息，用逗号分隔 如：db,secret,token等 
-    hide_config: "${SAFE_HIDE_CONFIG:-db,secret,token,notice.wechat,notice.feishu,notice.dingding}"
+    hide_config: "${SAFE_HIDE_CONFIG:-db,secret,token,notice.wechat,notice.feishu,notice.dingding,gemini.api_key}"
     # 授权加密KEY
     lic_key: "${SAFE_LIC_KEY:-RACHELOS}"
 log:
