@@ -58,9 +58,42 @@
   <title>WeRss微信公众号订阅助手</title>
   <script type="module" crossorigin src="/assets/index.a48ca9f7.js"></script>
   <link rel="stylesheet" href="/assets/index.d6bafc95.css">
+  <style>
+    .dashboard-float-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dashboard-float-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+      background: linear-gradient(135deg, #818cf8, #a78bfa);
+    }
+
+    .dashboard-float-btn span {
+      font-size: 1.2em;
+    }
+  </style>
 </head>
 
 <body>
+  <a href="/static/dashboard.html" class="dashboard-float-btn" title="查看AI分析仪表盘">
+    <span>📊</span> AI 洞察仪表盘
+  </a>
   <div id="app"></div>
 
 </body>
